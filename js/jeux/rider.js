@@ -1,6 +1,7 @@
 // Mix Rider : le livreur file dans une rue de Rennes. Trois voies, on glisse pour changer de voie, sauter ou se baisser.
 import { S } from '../sons.js';
 import { clamp, lerp, ss, rnd, outBack, vib, calme, IM, surPeint } from '../commun.js';
+import { loc } from '../langue.js';
 import { W, $, g, A, G, ecran, bulle, doigt, points, mot, serie, etoiles, eclat, parts, etoile, ecrit, boite, secoue, finAide, termine } from '../moteur.js';
 
 const ZP = 4, MUR = 2.72, LONG = 5, HAUT = 7.6, LOIN = 62, VIES = 3;               // unite : une voie
@@ -106,6 +107,6 @@ export default {
   repos() { V = neuf(1); mesure() }, debut() { V = neuf(); G.jeuT = 0; mesure(); if (!G.aide) V.proch = 30 }, taille() { mesure() }, fond, scene, dessus, maj, tourne: () => !G.aide && !V.fin, sansAide() { bulle(); doigt(); if (V) { V.obj = V.obj.filter(o => !o.lec); V.etape = 9; V.vies = VIES; V.proch = V.d + 26 } },
   bas(p) { deb = { x: p.cx, y: p.cy } }, bouge, haut(p) { if (deb && !deb.fait && p) { const x = (p.cx - A.X) / A.u - 540 - V.x * P.sp; if (Math.abs(x) > 150) va(Math.sign(x)) } deb = null }, lache() { deb = null },
   touche(k) { const f = { ArrowLeft: () => va(-1), ArrowRight: () => va(1), ArrowUp: saute, ArrowDown: baisse, ' ': saute, q: () => va(-1), a: () => va(-1), d: () => va(1), z: saute, w: saute, s: baisse }[k.length > 1 ? k : k.toLowerCase()]; if (f) { f(); return true } },
-  fin() { const n = V.sacs, m = Math.round(V.d * 1.6), e = V.vies <= 0 ? (m > 1100 ? 2 : m > 250 ? 1 : 0) : V.vies > 1 ? 3 : 2; return { etoiles: e, perso: 'livreur', titre: V.vies <= 0 ? 'Aïe, la chute !' : !n ? 'Belle course !' : e > 2 ? 'Livraison parfaite !' : 'Commande livrée !', lignes: [['Distance', m.toLocaleString('fr-FR') + ' m'], ['Pièces', V.pieces], ['Commandes ramassées', n]] } },
+  fin() { const n = V.sacs, m = Math.round(V.d * 1.6), e = V.vies <= 0 ? (m > 1100 ? 2 : m > 250 ? 1 : 0) : V.vies > 1 ? 3 : 2; return { etoiles: e, perso: 'livreur', titre: V.vies <= 0 ? 'Aïe, la chute !' : !n ? 'Belle course !' : e > 2 ? 'Livraison parfaite !' : 'Commande livrée !', lignes: [['Distance', m.toLocaleString(loc()) + ' m'], ['Pièces', V.pieces], ['Commandes ramassées', n]] } },
   essai: { V: () => V, va, saute, baisse, TYPES, ZP },
 };

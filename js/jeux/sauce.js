@@ -1,6 +1,7 @@
 // Sauce Boss : on appuie sur la bonne bouteille, la sauce coule tant qu'on tient, on relache dans la zone verte.
 import { S } from '../sons.js';
 import { clamp, lerp, ss, rnd, outBack, vib, IM } from '../commun.js';
+import { T as tr } from '../langue.js';
 import { W, $, g, A, B, G, ecran, versA, bulle, ticket, coche, sortTicket, doigt, points, mot, serie, etoiles, pieces, eclat, client, mine, majClient, dessineClient, ombre, image, ecrit, boite, broche, fondSalle, fondPoste, comptoir, plan, secoue, finAide } from '../moteur.js';
 
 const SAUCES = { mix: ['The Mix', '#e2541a', '#a83208', '#ff9a5a', 'Sauce The Mix'], aioli: ['Aïoli', '#f6e7ae', '#c4a94e', '#fffbe4', 'Aïoli'], tzatziki: ['Tzatziki', '#f3f7e6', '#aebf92', '#ffffff', 'Tzatziki'], cocktail: ['Cocktail', '#f79a5e', '#bd5c24', '#ffd3b0', 'Sauce cocktail'], tahini: ['Tahini', '#dcbb80', '#9b7838', '#f8e6bd', 'Tahini'] };
@@ -14,7 +15,7 @@ const melange = a => { for (let i = a.length; --i;) { const j = Math.random() * 
 function commande() {
   const n = R.n++, L = liste(n); if (L.length != R.b.length) R.b = L; else if (n > 7 && n % 2 == 0) R.b = melange([...R.b]); const deux = n > 3 && Math.random() < .45, s = melange([...L]).slice(0, deux ? 2 : 1); if (n == 0) s[0] = 'mix';
   const larg = lerp(.1, .062, clamp(n / 12)); R.o = { pain: PAINS[n % 3], S: s.map((id, i) => { const d = n == 0 ? 1 : Math.random() * 3 | 0; return { id, d, c: DOSES[d][1], l: larg, p: 0, fini: 0, coup: 0 } }), i: 0, note: 0 }; R.entre = 0; R.phase = 'sert';
-  const id = GENS[n % GENS.length]; R.c = client(id, { x: 1330, tx: 770 }); ticket('Sauce Boss', R.o.S.map((q, i) => [i, `${SAUCES[q.id][4]}<br>dose ${DOSES[q.d][0]}`, 'f-' + q.id])); const q = R.o.S[0]; bulle(DOSES[q.d][2] + DE[q.id] + (R.o.S[1] ? ' et ' + DU[R.o.S[1].id] : '') + ' !', 3e3); S.vole();
+  const id = GENS[n % GENS.length]; R.c = client(id, { x: 1330, tx: 770 }); ticket('Sauce Boss', R.o.S.map((q, i) => [i, `${SAUCES[q.id][4]}<br>dose ${DOSES[q.d][0]}`, 'f-' + q.id])); const q = R.o.S[0]; bulle(tr(DOSES[q.d][2] + '{}' + (R.o.S[1] ? ' et {}' : '') + ' !', tr(DE[q.id]), R.o.S[1] ? tr(DU[R.o.S[1].id]) : ''), 3e3); S.vole();
 }
 const cible = () => R && R.o && R.phase == 'sert' ? R.o.S[R.o.i] : null, vitesse = () => lerp(.42, .72, clamp(R.n / 14));
 function presse(i) {
